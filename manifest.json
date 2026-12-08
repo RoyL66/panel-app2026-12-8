@@ -1,0 +1,16 @@
+{
+  "name": "電盤建檔",
+  "short_name": "電盤建檔",
+  "description": "現場拍照與填寫，建立電盤資訊與供電關聯（資料只存在本機）",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f2f4f7",
+  "theme_color": "#0b5cab",
+  "lang": "zh-Hant",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}

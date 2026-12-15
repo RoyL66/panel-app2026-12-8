@@ -1,5 +1,5 @@
 'use strict';
-const VERSION = '1.0.0'; // 更新程式時，請同步修改此處與 app.js 的 VERSION
+const VERSION = '1.1.0'; // 更新程式時，請同步修改此處與 app.js 的 VERSION
 const CACHE = 'panel-app-' + VERSION;
 const FILES = ['./', 'index.html', 'style.css', 'util.js', 'core.js', 'db.js', 'app.js', 'manifest.json', 'icon-180.png', 'icon-192.png', 'icon-512.png'];
 

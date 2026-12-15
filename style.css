@@ -121,3 +121,28 @@ table.t th{color:var(--sub);font-weight:600;font-size:12px}
 .locf{margin:8px 0 0 8px;padding-left:10px;border-left:2px solid var(--line)}
 .progress{height:8px;background:var(--line);border-radius:99px;overflow:hidden;margin:10px 0}
 .progress i{display:block;height:100%;background:var(--pri);width:0}
+/* 平面圖 */
+.pvhead{display:flex;gap:8px;align-items:baseline;padding:2px 4px 8px;font-size:16px}
+.mb.full .imgwrap.pv{overflow:hidden;position:relative;background:#111;touch-action:none;display:block}
+.pin{position:absolute;transform:translate(-50%,-100%);transform-origin:50% 100%;pointer-events:auto}
+.pin::before{content:"";display:block;width:22px;height:22px;margin:0 auto;background:#2d8cff;border:3px solid #fff;border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 1px 4px rgba(0,0,0,.6)}
+.pin span{position:absolute;left:50%;bottom:26px;transform:translateX(-50%);background:rgba(0,0,0,.75);color:#fff;font-size:12px;padding:1px 6px;border-radius:6px;white-space:nowrap}
+.pin.inc::before{background:#ffb300}.pin.bad::before{background:#e53935}
+.pin.foc::before,.pin.me::before{background:#2dd36f;width:28px;height:28px}
+.pin.me span{background:#1b7f3b}
+.pvcard{display:flex;gap:10px;align-items:center;background:#1f1f1f;border-radius:10px;padding:8px 10px;margin-top:8px;color:#fff}
+.pvcard b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.planthumb{position:relative;border-radius:8px;overflow:hidden;background:var(--line);min-height:140px}
+.planthumb img{width:100%;display:block;max-height:46vh;object-fit:contain;background:#fff}
+.pthint{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;font-size:12px;padding:3px 10px;border-radius:99px}
+/* 引導式 */
+.gcard{padding:16px}
+.gq{font-size:20px;font-weight:700;margin:0 0 6px;line-height:1.35}
+.gsay{margin:0 0 12px;color:var(--tx);font-size:16px}
+.gwhere{display:flex;gap:12px;align-items:center;background:var(--pri2);border-radius:10px;padding:10px;margin:0 0 14px;font-size:14px}
+.gwhere svg{flex:0 0 auto}
+.gpose{display:flex;gap:12px;align-items:center;margin:0 0 12px}
+.choices{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.ch{border:1.5px solid var(--line);background:var(--card);color:var(--tx);border-radius:12px;padding:14px 8px;font-size:16px;font-weight:600;min-height:56px;font-family:inherit;text-align:center}
+.ch small{display:block;font-weight:400;font-size:12px;color:var(--sub);margin-top:2px}
+.ch.on{border-color:var(--pri);background:var(--pri2);color:var(--pri)}

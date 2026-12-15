@@ -3,10 +3,10 @@
 (function (root) {
   const DB = {};
   let db;
-  const STORES = ['panels', 'breakers', 'links', 'photos', 'photoData', 'kv'];
+  const STORES = ['panels', 'breakers', 'links', 'photos', 'photoData', 'plans', 'planData', 'kv'];
 
   DB.open = () => new Promise((res, rej) => {
-    const r = indexedDB.open('panel-app', 1);
+    const r = indexedDB.open('panel-app', 2);
     r.onupgradeneeded = () => {
       const d = r.result;
       STORES.forEach((s) => { if (!d.objectStoreNames.contains(s)) d.createObjectStore(s, { keyPath: s === 'kv' ? 'key' : 'id' }); });
@@ -24,14 +24,15 @@
   const req = (r) => new Promise((res, rej) => { r.onsuccess = () => res(r.result); r.onerror = () => rej(r.error); });
 
   DB.loadAll = async () => {
-    const tx = db.transaction(['panels', 'breakers', 'links', 'photos'], 'readonly');
+    const tx = db.transaction(['panels', 'breakers', 'links', 'photos', 'plans'], 'readonly');
     const out = {};
-    for (const s of ['panels', 'breakers', 'links', 'photos']) out[s] = await req(tx.objectStore(s).getAll());
+    for (const s of ['panels', 'breakers', 'links', 'photos', 'plans']) out[s] = await req(tx.objectStore(s).getAll());
     return out;
   };
   DB.getKV = async (key) => { const r = await req(db.transaction('kv').objectStore('kv').get(key)); return r ? r.value : undefined; };
   DB.setKV = async (key, value) => { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').put({ key, value }); await done(tx); };
   DB.delKV = async (key) => { const tx = db.transaction('kv', 'readwrite'); tx.objectStore('kv').delete(key); await done(tx); };
+  DB.getPlanData = async (id) => (await req(db.transaction('planData').objectStore('planData').get(id))) || null;
   DB.getPhoto = async (id) => (await req(db.transaction('photoData').objectStore('photoData').get(id))) || null;
 
   /* ops: [{s:'panels', put:obj} | {s:'breakers', del:id}] 於同一個交易內完成 */
@@ -44,8 +45,8 @@
   };
 
   DB.clearAll = async () => {
-    const tx = db.transaction(['panels', 'breakers', 'links', 'photos', 'photoData'], 'readwrite');
-    ['panels', 'breakers', 'links', 'photos', 'photoData'].forEach((s) => tx.objectStore(s).clear());
+    const tx = db.transaction(['panels', 'breakers', 'links', 'photos', 'photoData', 'plans', 'planData'], 'readwrite');
+    ['panels', 'breakers', 'links', 'photos', 'photoData', 'plans', 'planData'].forEach((s) => tx.objectStore(s).clear());
     await done(tx);
   };
   DB.allPhotoIds = async () => req(db.transaction('photos').objectStore('photos').getAllKeys());
